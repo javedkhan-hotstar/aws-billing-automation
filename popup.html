@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0 0 15px 0;
+      color: #333;
+    }
+    .status {
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    .status.active {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .status.inactive {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background-color 0.2s;
+    }
+    button.start {
+      background-color: #ff9900;
+      color: white;
+    }
+    button.start:hover {
+      background-color: #e68900;
+    }
+    button.stop {
+      background-color: #dc3545;
+      color: white;
+    }
+    button.stop:hover {
+      background-color: #c82333;
+    }
+    .info {
+      font-size: 12px;
+      color: #666;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+    .info ul {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>AWS Payment Automation</h1>
+  
+  <div id="status" class="status inactive">Status: Inactive</div>
+  
+  <button id="toggleBtn" class="start">Start Automation</button>
+  
+  <div class="info">
+    <strong>Instructions:</strong>
+    <ul>
+      <li>Navigate to AWS Billing > Payments</li>
+      <li>Select a payment to process</li>
+      <li>Click "Start Automation"</li>
+      <li>Extension will automatically click through steps</li>
+      <li>Enter OTP manually when prompted</li>
+    </ul>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

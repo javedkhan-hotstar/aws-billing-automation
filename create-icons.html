@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Extension Icons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Generate Extension Icons</h1>
+  <p>Click the button below to generate icon files</p>
+  
+  <button onclick="generateIcons()">Generate Icons</button>
+  
+  <div id="status"></div>
+  
+  <script>
+    function generateIcons() {
+      const sizes = [16, 48, 128];
+      const status = document.getElementById('status');
+      status.innerHTML = '<p>Generating icons...</p>';
+      
+      sizes.forEach(size => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        
+        // Draw orange background (AWS orange)
+        ctx.fillStyle = '#FF9900';
+        ctx.fillRect(0, 0, size, size);
+        
+        // Draw simple "A" text
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `bold ${size * 0.6}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('A', size / 2, size / 2);
+        
+        // Convert to blob and download
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `icon${size}.png`;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      });
+      
+      status.innerHTML = '<p style="color: green;">Icons generated! Check your downloads folder.</p>';
+    }
+  </script>
+</body>
+</html>
+
